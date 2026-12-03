@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleMov | Workforce management, ground services and location-based attendance</title>
+<meta name="description" content="SimpleMov: one system for workforce management, ground services and location-based attendance. Hours, payslips, housing, invoices and settlement between companies.">
+<link rel="canonical" href="https://simplemov.com/en.html">
+<link rel="alternate" hreflang="he" href="https://simplemov.com/">
+<link rel="alternate" hreflang="en" href="https://simplemov.com/en.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="SimpleMov"><meta property="og:description" content="One system for workforce management, ground services and location-based attendance.">
+<meta property="og:url" content="https://simplemov.com/en.html"><meta property="og:image" content="https://simplemov.com/og.png">
+<meta name="theme-color" content="#0e1013"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@500;700&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<style>
+:root{--bg:#0e1013;--bg-2:#15181d;--panel:#1b1f26;--line:#2a2f38;--fg:#eef0f3;--muted:#9ba3b0;--copper:#d98b45;--copper-2:#f0b27a;--copper-ink:#1a1209;--ok:#57c29a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:Assistant,Arial,sans-serif;font-size:1.0625rem;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,summary,b,.btn{font-family:Rubik,Arial,sans-serif}
+.in{width:min(1140px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--copper);color:var(--copper-ink);padding:10px 16px;border-radius:10px;z-index:30}
+.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--copper-2);outline-offset:3px;border-radius:6px}
+.top{position:sticky;top:0;z-index:20;padding:10px 0;background:rgba(14,16,19,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.brand b{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:.04em;font-size:1.15rem}
+.top nav{display:flex;gap:4px;margin-inline-start:auto}
+.top nav a{text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{color:var(--fg);background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--line);white-space:nowrap;cursor:pointer;font-size:1rem}
+.btn.pri{background:linear-gradient(180deg,var(--copper-2),var(--copper));color:var(--copper-ink);border-color:transparent}
+.btn.ghost{background:transparent;color:var(--fg)}
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;padding:120px 0 64px;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,16,19,.95) 0,rgba(14,16,19,.75) 45%,rgba(14,16,19,.25)),linear-gradient(0deg,var(--bg),transparent 40%)}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;max-width:15em;letter-spacing:-.01em}
+.hero p{max-width:36em;color:#cfd4db;font-size:1.15rem;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.lang{font-size:.95rem;color:var(--muted);margin-top:22px}.lang a{white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:56px 0 8px}
+.three a{display:block;text-decoration:none;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.three a:hover{border-color:var(--copper)}
+.three b{font-size:1.15rem;display:block;margin-bottom:6px}
+.three span{color:var(--muted)}
+.seg{padding:72px 0 24px}
+.seg-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.seg-top img{border-radius:20px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;width:100%}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15}
+.lead{color:#cfd4db;margin-top:12px;max-width:38em}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.cards li{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.cards li:last-child:nth-child(3n+1){grid-column:1/-1}
+.cards b{display:block;font-size:1.05rem;margin-bottom:6px}
+.cards span{color:var(--muted);font-size:.98rem}
+.faq{padding:72px 0 24px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+.faq summary:after{content:"+";color:var(--copper-2);font-size:1.4rem;line-height:1}
+.faq details[open] summary:after{content:"\2212"}
+.faq details p{color:var(--muted);padding:0 0 18px;max-width:46em}
+.faq h2{margin-bottom:12px}
+.contact{padding:72px 0 88px}
+.contact .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,44px)}
+.person{margin-top:22px;display:grid;gap:6px;justify-items:start}
+.person small{color:var(--muted)}
+.num{font-family:Rubik,sans-serif;font-size:1.5rem;color:var(--copper-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+label.full,.full{grid-column:1/-1}
+input,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input[aria-invalid=true]{border-color:#e46a5e}
+textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{grid-column:1/-1;font-weight:600}
+.msg.err{color:#ff9a8f}
+.msg.ok{color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.95rem}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:900px){.three,.cards{grid-template-columns:1fr 1fr}.cards li:last-child:nth-child(3n+1){grid-column:auto}.cards li:last-child:nth-child(2n+1){grid-column:1/-1}.seg-top,.contact .in{grid-template-columns:1fr}.seg-top img{max-height:320px}.top nav a.opt{display:none}}
+@media (max-width:560px){.three,.cards,form{grid-template-columns:1fr}.cards li:last-child:nth-child(2n+1){grid-column:auto}.top nav{display:none}.top .btn{margin-inline-start:auto;padding:0 18px}.hero{padding-top:96px}.hero:after{background:linear-gradient(0deg,var(--bg) 8%,rgba(14,16,19,.82) 60%,rgba(14,16,19,.55))}.btn{width:100%}.row{flex-direction:column}.top .btn{width:auto}}
+@media (max-width:360px){.top .in{gap:10px}.brand b{font-size:1rem;letter-spacing:.02em}.top .btn{padding:0 14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+  <a class="brand" href="#top" aria-label="SimpleMov, back to top"><svg aria-hidden="true" width="26" height="22" viewBox="0 0 24 20"><rect x="0" y="11" width="6" height="9" rx="1" fill="#8a5a33"/><rect x="9" y="6" width="6" height="14" rx="1" fill="#c07a3f"/><rect x="18" y="0" width="6" height="20" rx="1" fill="#e9a15c"/></svg><b>SimpleMov</b></a>
+  <nav aria-label="Sections"><a class="opt" href="#workforce">Workforce</a><a class="opt" href="#ground">Ground services</a><a class="opt" href="#attendance">Attendance</a><a href="./" lang="he" hreflang="he">עברית</a></nav>
+  <a class="btn pri" href="#contact">Book a demo</a>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero" id="top">
+  <img src="img/hero.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <div class="in">
+    <h1>One system for workforce management, ground services and attendance</h1>
+    <p>Hours, payslips, housing, invoices and settlement between companies in one place. Each step gets its data from the step before it, with no copying between files.</p>
+    <div class="row"><a class="btn pri" href="#contact">Book a demo</a><a class="btn ghost" href="#workforce">What the system does</a></div>
+    <p class="lang">The system itself runs in Hebrew; worker screens are also in English and Thai. <a href="./" lang="he" hreflang="he">לאתר בעברית</a></p>
+  </div>
+</section>
+<div class="in three">
+  <a href="#workforce"><b>Workforce management</b><span>From hiring to the client invoice.</span></a>
+  <a href="#ground"><b>Ground services</b><span>Who lives where, and what to bill each site.</span></a>
+  <a href="#attendance"><b>Location-based attendance</b><span>A personal link on the phone, no app.</span></a>
+</div>
+<section class="seg" id="workforce" aria-labelledby="workforce-h">
+  <div class="in">
+    <div class="seg-top"><div><h2 id="workforce-h">Workforce management</h2><p class="lead">From hiring a worker, through hours and payslips, to the client invoice and the settlement between the companies in your group.</p></div>
+    <img src="img/team.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+    <ul class="cards"><li><b>Full worker file</b><span>Passport, visa, documents and employments. The passport photo is read automatically, and the supervisor is alerted before a visa ends.</span></li><li><b>Hours from any source</b><span>From the clock, from the client or from a file, converted automatically into payroll hours.</span></li><li><b>Automatic payslips</b><span>The payroll report is built from hours, housing and rates, including pension and severance in lieu for foreign workers, and goes on to payslip production.</span></li><li><b>Client invoices</b><span>An invoice for each client straight from the payroll report, a supplementary invoice or credit note, and a receipt for every payment.</span></li><li><b>Collection and matching</b><span>Every incoming payment is matched to its invoice. What does not match goes to a list with a suggested match.</span></li><li><b>Settlement between companies</b><span>Offsets between the companies in your group and an invoice list for each side, approved by a manager before closing.</span></li><li><b>Checks before month close</b><span>A site without an invoice, a worker without hours, a change after lock: all in one list, and a manager decides.</span></li><li><b>Worker insurance</b><span>A monthly comparison against the insurer's files: who is insured, who is missing, and what does not match.</span></li><li><b>Profit and commissions</b><span>Profit by site, client, supervisor and company, and commissions for recruiters and supervisors, with Excel export.</span></li><li><b>Digital signature</b><span>The worker gets a link on the phone and signs the documents without coming to the office.</span></li></ul>
+  </div>
+</section>
+<section class="seg" id="ground" aria-labelledby="ground-h">
+  <div class="in">
+    <div class="seg-top"><div><h2 id="ground-h">Ground services</h2><p class="lead">Workers who work at the client on the client’s permit, while you provide housing and services. The system knows who lives where, for how many days, and what to bill each site.</p></div>
+    <img src="img/building.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+    <ul class="cards"><li><b>Workers on the site permit</b><span>Every worker is linked to a site and its rate template, day by day, without duplicates.</span></li><li><b>Apartments and housing</b><span>Who lives in which apartment and from which date, occupancy, move-in and move-out, and room assignment through the bot too.</span></li><li><b>Site billing by rate</b><span>The charge is calculated from housing days and the site's rate template, including VAT split per site.</span></li><li><b>One-click site invoice</b><span>Create, lock and issue an invoice for each site, and a credit that lowers the rent when needed.</span></li><li><b>Rent on the payslip</b><span>A pro-rated deduction by days on the worker's payslip, tracking what was deducted too much or too little.</span></li><li><b>Electricity, fines and included services</b><span>Electricity overuse, fines and repairs for each apartment; items included in the rent are never billed twice.</span></li><li><b>Apartment inspections with photos</b><span>Photos of the apartment at every inspection, with the history kept for each apartment.</span></li><li><b>Collection and debt tracking</b><span>What was paid and what is open for each site and tenant, with an alert for every remaining debt.</span></li></ul>
+  </div>
+</section>
+<section class="seg" id="attendance" aria-labelledby="attendance-h">
+  <div class="in">
+    <div class="seg-top"><div><h2 id="attendance-h">Location-based attendance</h2><p class="lead">Mark a point and a radius for each site. The worker clocks in from the phone, and the system checks they are really on site. No app and no wall clock.</p></div>
+    <img src="img/site.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+    <ul class="cards"><li><b>A personal link for each worker</b><span>Sent on WhatsApp, opens in the phone's browser, one button to clock in and out.</span></li><li><b>Inside the radius: approved at once</b><span>Outside the radius or from another phone: saved and waiting for the site manager's approval.</span></li><li><b>The worker's privacy</b><span>The location is checked only at the moment of clocking, and the point itself is not stored. The worker agrees in their own language: Hebrew, English or Thai.</span></li><li><b>Straight into payroll</b><span>Approved hours go into the month's payroll report, with a daily and monthly report for each site.</span></li></ul>
+  </div>
+</section>
+<section class="faq" aria-labelledby="faq-h"><div class="in"><h2 id="faq-h">Questions</h2><details><summary>Do workers need to install an app?</summary><p>No. Every worker gets a personal link that opens in the phone's browser. The worker screens are in Hebrew, English or Thai.</p></details><details><summary>Can we start with one area only?</summary><p>Yes. Workforce management, ground services and attendance each work on their own, and when you add an area they talk to each other.</p></details><details><summary>Who sees what?</summary><p>Permissions are by role: a supervisor sees only their own sites, and a clerk sees only their own screens. Sign-in uses an email code, and every change is logged.</p></details><details><summary>What if we find a mistake after closing a month?</summary><p>A locked month never changes quietly. A change after lock appears in the checks list, and a manager decides what to do with it.</p></details><details><summary>Where is the data kept?</summary><p>Each client has a separate environment of its own. All data and files are backed up every night outside the system.</p></details></div></section>
+<section class="contact" id="contact" aria-labelledby="contact-h"><div class="in">
+  <div>
+    <h2 id="contact-h">Want to see it on your own month?</h2>
+    <p class="lead">Leave your details and we will get back to you to set up a demo.</p>
+    <div class="person"><b>Eliyahu Glanzberg</b><small>Demos and sales</small>
+      <a class="num" href="tel:+972505663330">+972 50-566-3330</a>
+      <a class="btn ghost" href="https://wa.me/972505663330?text=Hello%2C%20I%27d%20like%20to%20hear%20about%20SimpleMov" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </div>
+  <form id="lead" novalidate>
+    <label>Name<input id="f-name" autocomplete="name" required enterkeyhint="next"></label>
+    <label>Phone<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" required enterkeyhint="next"></label>
+    <label class="full">Company (optional)<input id="f-company" autocomplete="organization" enterkeyhint="next"></label>
+    <label class="full">Anything to add? (optional)<textarea id="f-note"></textarea></label>
+    <div class="hp" aria-hidden="true"><input id="f-hp" tabindex="-1" autocomplete="off"></div>
+    <p id="f-msg" class="msg" role="status" aria-live="polite" hidden></p>
+    <button class="btn pri full" type="submit">Send</button>
+    <p class="full" style="color:var(--muted);font-size:.9rem">Your details are sent by email through Web3Forms and used only to contact you. <a href="privacy.html">Privacy policy (Hebrew)</a></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="in"><span>&copy; 2026 SimpleMov</span><a href="./" lang="he" hreflang="he">עברית</a><a href="simplemov-info.pdf" download="SimpleMov-info.pdf">Info sheet (Hebrew, PDF)</a><a href="accessibility.html">Accessibility (Hebrew)</a></div></footer>
+<script>
+(function(){
+  var form=document.getElementById('lead'),msg=document.getElementById('f-msg'),last='';
+  function say(t,cls){msg.className='msg '+cls;msg.textContent='';msg.hidden=false;setTimeout(function(){msg.textContent=t;},30);}
+  function v(id){return (document.getElementById(id).value||'').trim();}
+  function mark(id,bad){var e=document.getElementById(id);if(bad){e.setAttribute('aria-invalid','true');}else{e.removeAttribute('aria-invalid');}}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=v('f-name'),phone=v('f-phone'),digits=phone.replace(/\D/g,'');
+    var badName=!name,badPhone=!/^[\d\s+()\-.]+$/.test(phone)||digits.length<9||digits.length>15;
+    mark('f-name',badName);mark('f-phone',badPhone);
+    if(badName||badPhone){say(badName&&badPhone?'Please add your name and a full phone number.':badName?'Please add your name.':'Please enter a full phone number, digits only, for example 050-123-4567.','err');document.getElementById(badName?'f-name':'f-phone').focus();return;}
+    if(v('f-hp')){say('Thank you. We will get back to you soon.','ok');return;}
+    var data={access_key:'47498aa7-f566-4998-8a1e-dcf656e5fa03',subject:'New English enquiry from the SimpleMov site: '+name,from_name:'SimpleMov site (English)',Name:name,Phone:phone};
+    if(v('f-company'))data.Company=v('f-company');
+    if(v('f-note'))data.Note=v('f-note');
+    var body=JSON.stringify(data);
+    if(body===last){say('Your details were already sent. We will get back to you soon.','ok');return;}
+    say('Sending\u2026','ok');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true){throw new Error('refused');}});})
+      .then(function(){last=body;say('Thank you, your details reached us. We will get back to you soon.','ok');})
+      .catch(function(){say('Your details were not sent. Please call +972 50-566-3330 or send a WhatsApp message.','err');});
+  });
+})();
+</script>
+</body>
+</html>
