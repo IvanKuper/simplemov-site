@@ -600,6 +600,12 @@ html[data-motion=off] .flow{transform:none}
   .radar .lbl.s{left:auto;right:10px;top:auto;bottom:10px;transform:none}
 }
 .dl{margin-top:22px}.dl a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:underline;text-underline-offset:4px}.dl svg{color:var(--copper-2)}
+/* each area has its own background color, so it is clear where one ends and the next begins */
+#hr{background:linear-gradient(180deg,rgba(92,52,20,.58),rgba(44,30,18,.42));border-top:1px solid rgba(217,139,69,.35)}
+#ground{background:linear-gradient(180deg,rgba(12,62,78,.66),rgba(14,38,50,.46));border-top:1px solid rgba(80,180,210,.38)}
+#clock{background:linear-gradient(180deg,rgba(58,40,110,.72),rgba(30,24,60,.58));border-top:1px solid rgba(160,140,235,.4)}
+#ground .seg-cta a{color:#8fd3e6}#clock .seg-cta a{color:#c3b6f5}
+#ground .act .ic,#ground .tagf i{color:#8fd3e6}#clock .checks .ic{color:#c3b6f5}
 </style>
 </head>
 <body>
@@ -637,6 +643,8 @@ r.setAttribute('data-motion',m);})();
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10-6.500z"/></symbol>
   <symbol id="wa-g" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
   <symbol id="i-log" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
@@ -724,7 +732,7 @@ r.setAttribute('data-motion',m);})();
     <div class="ba rv">
       <div class="ba-col old">
         <b>היום</b>
-        <ul class="mess"><li>אקסל שעות מהלקוח</li><li>תוכנת שכר</li><li>קובץ דירות</li><li>וואטסאפ למפקח</li><li>הנהלת חשבונות</li><li>אקסל גבייה</li></ul>
+        <ul class="mess"><li>גיוס עובדים</li><li>מצבת עובדים</li><li>סטטוס עובדים</li><li>ביטוחי עובדים</li><li>אקסל שעות מהלקוח</li><li>תוכנת שכר</li><li>קובץ דירות</li><li>וואטסאפ למפקח</li><li>הנהלת חשבונות</li><li>אקסל גבייה</li></ul>
         <p>אותו נתון מוקלד כמה פעמים, וטעות מתגלה רק כשהלקוח מתקשר על החשבונית.</p>
       </div>
       <div class="ba-col new">
@@ -751,15 +759,6 @@ r.setAttribute('data-motion',m);})();
     <details class="txt" id="tour-txt"><summary>מה רואים בסרטון (טקסט)</summary>
       <ol><li>לוח בקרה: כל החודש במבט אחד, עובדים, אתרים ומה מחכה לטיפול.</li><li>עובדים: כרטיס לכל עובד, עם אתר, מעסיק, ויזה ודרכון.</li><li>נוכחות: העובד מחתים כניסה מהטלפון; החתמה מחוץ לתחום האתר מחכה לאישור, ודוח חודשי של שעות מאושרות עובר לדוח השכר.</li><li>דירות: מיטות פנויות ומי גר איפה, והמפקח פותח ביקורת מהטלפון.</li><li>בקרות: לפני הפקת התלושים, בדיקות אוטומטיות מוצאות מה חסר.</li><li>שכר דירה: יורד מהשכר אוטומטית, וכל שקל מוסבר.</li></ol>
     </details>
-    <ul class="shots" aria-label="צילומי מסך מהמערכת">
-      <li><button type="button" data-big="img/sys/dashboard.webp" data-alt="לוח הבקרה של המערכת: עובדים, לקוחות ומשתמשים, עם קיצורי דרך לעובד חדש, אתר חדש, דוח שכר ודירות"><img src="img/sys/dashboard-s.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><span>לוח בקרה</span></button></li>
-      <li><button type="button" data-big="img/sys/attendance.webp" data-alt="מסך החתמת נוכחות: החתמות כניסה מחוץ לתחום האתר, עם המרחק מהאתר וכפתורי אישור ודחייה"><img src="img/sys/attendance-s.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><span>נוכחות לאישור</span></button></li>
-      <li><button type="button" data-big="img/sys/workers.webp" data-alt="רשימת העובדים: מספר עובד, שם, מדינה, מגדר ומפקח, עם ייצוא לאקסל"><img src="img/sys/workers-s.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><span>עובדים</span></button></li>
-      <li><button type="button" data-big="img/sys/apartments.webp" data-alt="ניהול דירות: דירות פעילות, תפוסים, מקומות פנויים, ורשימת הדירות עם מספר המיטות בכל אחת"><img src="img/sys/apartments-s.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><span>דירות ותפוסה</span></button></li>
-      <li><button type="button" data-big="img/sys/inspector.webp" data-alt="לוח מפקח: הדירות של המפקח, ביקורות היום וכפתור ביקורת חדשה לכל דירה"><img src="img/sys/inspector-s.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><span>ביקורת דירה</span></button></li>
-      <li><button type="button" data-big="img/sys/controls.webp" data-alt="בקרות דוח שכר: רשימת בדיקות לפני הפקת תלושים, עם מספר המקרים בכל בדיקה"><img src="img/sys/controls-s.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><span>בקרות לפני תלושים</span></button></li>
-    </ul>
-    <dialog class="lb" id="lb" aria-label="צילום מסך מוגדל"><img id="lb-img" alt=""><p id="lb-cap"></p><form method="dialog"><button class="btn ghost" autofocus>סגירה</button></form></dialog>
   </div>
 </section>
 
@@ -791,8 +790,9 @@ r.setAttribute('data-motion',m);})();
         <div class="win-foot"><span><b>38</b> עובדים</span><span><b>7,412</b> שעות</span><span><b>2</b> מחכים לבדיקה</span></div>
       </div>
       <ul class="checks">
-        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-clock"/></svg></div><div><b>נבנה מהשעות שאושרו</b><span>בלי הקלדה כפולה: השעות מהשעון או מהלקוח הופכות לשורות בדוח.</span></div></li>
-        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-calc"/></svg></div><div><b>דיור וחלף פנסיה בפנים</b><span>ניכוי הדירה מחושב לפי ימי מגורים, וחלף פנסיה ופיצויים לפי התעריף.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-id"/></svg></div><div><b>קליטת עובד</b><span>צ׳אט בוט, עוזר אישי AI וביטוחי עובדים.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-clock"/></svg></div><div><b>קליטת שעות ממערכת נוכחות</b><span>API לדיווחי נוכחות, וקריאת שעות אוטומטית, אפילו מכתב יד.</span></div></li>
+        <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-calc"/></svg></div><div><b>מנוע אוטומטי לתלושי שכר נטו</b><span>בונה את התלושים ומתאים חלף פנסיה אוטומטית.</span></div></li>
         <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-doc"/></svg></div><div><b>עובר להפקת תלושים</b><span>אחרי שהדוח נבדק וננעל, הוא עובר להפקת התלושים.</span></div></li>
       </ul>
     </div>
@@ -865,12 +865,12 @@ r.setAttribute('data-motion',m);})();
     </div>
     <div class="seg-body">
       <header class="seg-head rv">
-        <span class="tagno">תחום 1</span>
         <h2>ניהול כוח אדם</h2>
         <p>מהקליטה של העובד, דרך השכר והתלוש, ועד החשבונית ללקוח וההתחשבנות בין החברות בקבוצה.</p>
       </header>
       <div class="spot" data-spot>
       <div class="acts" data-stagger>
+        <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-bot"/></svg></div><b>קליטת עובד</b><span>צ׳אט בוט שקולט את העובד, עוזר אישי AI וביטוחי עובדים.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-id"/></svg></div><b>תיק עובד מלא</b><span>דרכון, אשרה, מסמכים והעסקות. צילום הדרכון נקרא אוטומטית, והמפקח מקבל התראה לפני שאשרה מסתיימת.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-clock"/></svg></div><b>קליטת שעות מכל מקור</b><span>מהשעון, מהלקוח או מקובץ, עם המרה אוטומטית לשעות של דוח השכר.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-doc"/></svg></div><b>תלושים אוטומטיים</b><span>דוח השכר נבנה מהשעות, מהדיור ומהתעריפים, כולל חלף פנסיה ופיצויים לעובדים זרים, ועובר להפקת תלושים.</span></div>
@@ -903,7 +903,6 @@ r.setAttribute('data-motion',m);})();
     </div>
     <div class="seg-body">
       <header class="seg-head rv">
-        <span class="tagno">תחום 2</span>
         <h2>שירותי קרקע</h2>
         <p>עובדים שעובדים אצל הלקוח על ההיתר שלו, ואתם נותנים להם דירה ושירותים. המערכת יודעת מי גר איפה, כמה ימים, ומה לחייב כל אתר.</p>
       </header>
@@ -932,11 +931,10 @@ r.setAttribute('data-motion',m);})();
   <div class="clock-bg" aria-hidden="true"><img src="img/worker.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
   <div class="in">
     <div>
-      <span class="tagno rv">תחום 3</span>
       <h2 class="rv">שעון נוכחות שיודע איפה העובד עומד</h2>
-      <p class="ldp rv">מסמנים לכל אתר נקודה ורדיוס. העובד מחתים מהטלפון, והמערכת בודקת שהוא באמת באתר. בלי אפליקציה ובלי שעון קיר.</p>
+      <p class="ldp rv">מסמנים לכל אתר נקודה ורדיוס. העובד מחתים מאפליקציה לאייפון ולאנדרואיד, והמערכת בודקת שהוא באמת באתר. בלי שעון קיר.</p>
       <ul class="checks" data-stagger>
-        <li class="rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-link"/></svg></div><div><b>קישור אישי לכל עובד</b><span>נשלח בוואטסאפ, נפתח בדפדפן של הטלפון, כפתור אחד לכניסה ויציאה.</span></div></li>
+        <li class="rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-mobile"/></svg></div><div><b>אפליקציה לאייפון ולאנדרואיד</b><span>כפתור אחד לכניסה ויציאה. אפשר גם בקישור אישי בוואטסאפ, בלי התקנה.</span></div></li>
         <li class="rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg></div><div><b>בתוך הרדיוס: מאושר מיד</b><span>מחוץ לרדיוס או מטלפון אחר: נשמר ומחכה לאישור של מנהל האתר.</span></div></li>
         <li class="rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-eye"/></svg></div><div><b>פרטיות העובד</b><span>המיקום נבדק רק ברגע ההחתמה, והנקודה עצמה לא נשמרת. העובד מאשר בשפה שלו: עברית, אנגלית או תאית.</span></div></li>
         <li class="rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-doc"/></svg></div><div><b>ישר לדוח השכר</b><span>שעות שאושרו נכנסות לדוח השכר של החודש, עם דוח יומי וחודשי לכל אתר.</span></div></li>
@@ -1016,7 +1014,7 @@ r.setAttribute('data-motion',m);})();
       </ul>
     </div>
     <div class="pane role" role="tabpanel" id="p-r4" aria-labelledby="t-r4" tabindex="0">
-      <div class="role-say"><h3>הכל מהטלפון, בשפה שלו</h3><p>קישור אישי שנפתח בדפדפן. לא צריך להתקין שום דבר.</p></div>
+      <div class="role-say"><h3>הכל מהטלפון, בשפה שלו</h3><p>אפליקציה לאייפון ולאנדרואיד, או קישור אישי שנפתח בדפדפן בלי התקנה.</p></div>
       <ul class="checks">
         <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-link"/></svg></div><div><b>מחתים כניסה ויציאה</b><span>בכפתור אחד, והמיקום נבדק רק ברגע ההחתמה.</span></div></li>
         <li><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-pen"/></svg></div><div><b>חותם על מסמכים</b><span>בלי להגיע למשרד.</span></div></li>
@@ -1071,12 +1069,14 @@ r.setAttribute('data-motion',m);})();
   <div class="in">
     <div class="rv"><h2>שאלות ששואלים אותנו</h2><p class="ldp">לא מצאתם תשובה? <a href="#contact">כתבו לנו</a>, ואליהו יחזור אליכם.</p></div>
     <div class="qas rv">
-      <details class="qa"><summary>העובדים צריכים להתקין אפליקציה?</summary><p>לא. כל עובד מקבל קישור אישי, והוא נפתח בדפדפן של הטלפון. המסכים של העובד בעברית, באנגלית או בתאית.</p></details>
+      <details class="qa"><summary>איך העובדים מדווחים נוכחות?</summary><p>באפליקציה שתומכת באייפון ובאנדרואיד. אפשר גם בקישור אישי שנפתח בדפדפן של הטלפון, בלי התקנה. המסכים של העובד בעברית, באנגלית או בתאית.</p></details>
       <details class="qa"><summary>אפשר להתחיל רק עם תחום אחד?</summary><p>כן. ניהול כוח אדם, שירותי קרקע ומערכת הנוכחות עובדים כל אחד לבד, וכשמוסיפים תחום הם מדברים זה עם זה.</p></details>
       <details class="qa"><summary>מאיפה מגיעות השעות?</summary><p>מהשעון של המערכת, מדוח שהלקוח שולח או מקובץ. המערכת ממירה אותן לשעות של דוח השכר.</p></details>
       <details class="qa"><summary>מי רואה מה?</summary><p>ההרשאות הן לפי תפקיד: מפקח רואה רק את האתרים שלו, ופקידה רואה רק את המסכים שלה. הכניסה עם קוד אימות במייל, וכל שינוי נרשם ביומן.</p></details>
       <details class="qa"><summary>מה קורה אם מגלים טעות אחרי שסגרנו חודש?</summary><p>חודש נעול לא משתנה בשקט. שינוי אחרי נעילה מופיע ברשימת הבקרות, ומנהל מחליט מה עושים איתו.</p></details>
       <details class="qa"><summary>איפה הנתונים נשמרים?</summary><p>לכל לקוח סביבה נפרדת משלו. כל הנתונים והקבצים מגובים כל לילה מחוץ למערכת.</p></details>
+      <details class="qa"><summary>אפשר לחבר את המערכת למערכות אחרות?</summary><p>כן. אפשר להתחבר לכל API, למשל מערכת נוכחות או מערכת של הלקוח, והנתונים נכנסים ישר למערכת.</p></details>
+      <details class="qa"><summary>כמה קשה לצרף חברה חדשה?</summary><p>זה תהליך קל ופשוט: טוענים את הנתונים של החברה למערכת, והיא מוכנה לעבודה.</p></details>
     </div>
   </div>
 </section>

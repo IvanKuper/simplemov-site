@@ -2,9 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>מערכת נוכחות מבוססת מיקום, בלי אפליקציה | SimpleMov</title>
+<title>מערכת נוכחות מבוססת מיקום, אפליקציה לאייפון ולאנדרואיד | SimpleMov</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="שעון נוכחות מהטלפון שבודק שהעובד באמת באתר: נקודה ורדיוס לכל אתר, קישור אישי לכל עובד, אישור מנהל לחריגים, ושעות ישר לדוח השכר.">
+<meta name="description" content="שעון נוכחות באפליקציה לאייפון ולאנדרואיד שבודק שהעובד באמת באתר: נקודה ורדיוס לכל אתר, אישור מנהל לחריגים, ושעות ישר לדוח השכר.">
 <meta name="theme-color" content="#0e1013">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
@@ -16,15 +16,15 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="SimpleMov">
 <meta property="og:url" content="https://simplemov.com/attendance.html">
-<meta property="og:title" content="מערכת נוכחות מבוססת מיקום, בלי אפליקציה">
-<meta property="og:description" content="שעון נוכחות מהטלפון שבודק שהעובד באמת באתר: נקודה ורדיוס לכל אתר, קישור אישי לכל עובד, אישור מנהל לחריגים, ושעות ישר לדוח השכר.">
+<meta property="og:title" content="מערכת נוכחות מבוססת מיקום, אפליקציה לאייפון ולאנדרואיד">
+<meta property="og:description" content="שעון נוכחות באפליקציה לאייפון ולאנדרואיד שבודק שהעובד באמת באתר: נקודה ורדיוס לכל אתר, אישור מנהל לחריגים, ושעות ישר לדוח השכר.">
 <meta property="og:image" content="https://simplemov.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SimpleMov: מערכת אחת לניהול כוח אדם, שירותי קרקע ונוכחות מבוססת מיקום">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="מערכת נוכחות מבוססת מיקום, בלי אפליקציה">
-<meta name="twitter:description" content="שעון נוכחות מהטלפון שבודק שהעובד באמת באתר: נקודה ורדיוס לכל אתר, קישור אישי לכל עובד, אישור מנהל לחריגים, ושעות ישר לדוח השכר.">
+<meta name="twitter:title" content="מערכת נוכחות מבוססת מיקום, אפליקציה לאייפון ולאנדרואיד">
+<meta name="twitter:description" content="שעון נוכחות באפליקציה לאייפון ולאנדרואיד שבודק שהעובד באמת באתר: נקודה ורדיוס לכל אתר, אישור מנהל לחריגים, ושעות ישר לדוח השכר.">
 <meta name="twitter:image" content="https://simplemov.com/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SimpleMov","url":"https://simplemov.com/","logo":"https://simplemov.com/apple-touch-icon.png","contactPoint":{"@type":"ContactPoint","telephone":"+972-50-566-3330","contactType":"sales","availableLanguage":"he"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SimpleMov","item":"https://simplemov.com/"},{"@type":"ListItem","position":2,"name":"מערכת נוכחות","item":"https://simplemov.com/attendance.html"}]}</script>
@@ -598,6 +598,12 @@ html[data-motion=off] .flow{transform:none}
   .radar .lbl.s{left:auto;right:10px;top:auto;bottom:10px;transform:none}
 }
 .dl{margin-top:22px}.dl a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:underline;text-underline-offset:4px}.dl svg{color:var(--copper-2)}
+/* each area has its own background color, so it is clear where one ends and the next begins */
+#hr{background:linear-gradient(180deg,rgba(92,52,20,.58),rgba(44,30,18,.42));border-top:1px solid rgba(217,139,69,.35)}
+#ground{background:linear-gradient(180deg,rgba(12,62,78,.66),rgba(14,38,50,.46));border-top:1px solid rgba(80,180,210,.38)}
+#clock{background:linear-gradient(180deg,rgba(58,40,110,.72),rgba(30,24,60,.58));border-top:1px solid rgba(160,140,235,.4)}
+#ground .seg-cta a{color:#8fd3e6}#clock .seg-cta a{color:#c3b6f5}
+#ground .act .ic,#ground .tagf i{color:#8fd3e6}#clock .checks .ic{color:#c3b6f5}
 
 /* segment pages */
 .sub{padding-block:clamp(48px,7vw,88px) clamp(8px,2vw,24px)}
@@ -660,6 +666,8 @@ r.setAttribute('data-motion',m);})();
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10-6.500z"/></symbol>
   <symbol id="wa-g" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
   <symbol id="i-log" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
@@ -701,7 +709,7 @@ r.setAttribute('data-motion',m);})();
     <div class="sub-txt">
       <nav class="crumbs" aria-label="מיקום בדף"><a href="./">SimpleMov</a><span aria-hidden="true">/</span><span aria-current="page">מערכת נוכחות</span></nav>
       <h1>שעון נוכחות שיודע איפה העובד עומד</h1>
-      <p class="lead">מסמנים לכל אתר נקודה ורדיוס. העובד מחתים מהטלפון, והמערכת בודקת שהוא באמת באתר. בלי אפליקציה ובלי שעון קיר.</p>
+      <p class="lead">מסמנים לכל אתר נקודה ורדיוס. העובד מחתים מאפליקציה לאייפון ולאנדרואיד, והמערכת בודקת שהוא באמת באתר. בלי שעון קיר.</p>
       <div class="row"><a class="btn pri" href="#contact">קבעו הדגמה</a><a class="btn ghost" href="./#screens">מסכים מהמערכת</a></div>
     </div>
     <div class="sub-vis"><div class="clock-vis">
@@ -728,7 +736,7 @@ r.setAttribute('data-motion',m);})();
     <h2 id="caps-h" class="rv">מה המערכת עושה</h2>
     <div class="spot" data-spot>
       <div class="acts acts3" data-stagger>
-        <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-link"/></svg></div><b>קישור אישי לכל עובד</b><span>נשלח בוואטסאפ, נפתח בדפדפן של הטלפון, כפתור אחד לכניסה ויציאה.</span></div>
+        <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-mobile"/></svg></div><b>אפליקציה לאייפון ולאנדרואיד</b><span>כפתור אחד לכניסה ויציאה. אפשר גם בקישור אישי בוואטסאפ, בלי התקנה.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-check"/></svg></div><b>בתוך הרדיוס: מאושר מיד</b><span>מחוץ לרדיוס או מטלפון אחר: נשמר ומחכה לאישור של מנהל האתר.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-eye"/></svg></div><b>פרטיות העובד</b><span>המיקום נבדק רק ברגע ההחתמה, והנקודה עצמה לא נשמרת. העובד מאשר בשפה שלו: עברית, אנגלית או תאית.</span></div>
         <div class="act rv"><div class="ic"><svg aria-hidden="true" focusable="false" class="i"><use href="#i-doc"/></svg></div><b>ישר לדוח השכר</b><span>שעות שאושרו נכנסות לדוח השכר של החודש, עם דוח יומי וחודשי לכל אתר.</span></div>
@@ -742,7 +750,7 @@ r.setAttribute('data-motion',m);})();
     <h2 id="steps-h" class="rv">איך זה עובד בחודש אחד</h2>
     <ol data-stagger>
       <li class="rv"><b>מסמנים אתר</b><span>נקודה על המפה ורדיוס, לכל אתר בנפרד.</span></li>
-      <li class="rv"><b>שולחים קישור</b><span>כל עובד מקבל קישור אישי בוואטסאפ ומאשר את תנאי השימוש בשפה שלו.</span></li>
+      <li class="rv"><b>העובד מתחבר</b><span>כל עובד מתקין את האפליקציה (אייפון או אנדרואיד), או מקבל קישור אישי בוואטסאפ, ומאשר את תנאי השימוש בשפה שלו.</span></li>
       <li class="rv"><b>העובד מחתים</b><span>כפתור אחד לכניסה וליציאה. בתוך הרדיוס, ההחתמה מאושרת מיד.</span></li>
       <li class="rv"><b>מנהל מאשר חריגים</b><span>החתמה מחוץ לרדיוס או מטלפון אחר נשמרת ומחכה לאישור של מנהל האתר.</span></li>
       <li class="rv"><b>שעות לדוח השכר</b><span>שעות שאושרו נכנסות לדוח השכר של החודש, עם דוח יומי וחודשי לכל אתר.</span></li>
@@ -754,7 +762,7 @@ r.setAttribute('data-motion',m);})();
   <div class="in">
     <h2 id="faq-h" class="rv">שאלות על מערכת נוכחות</h2>
     <div class="qas rv">
-      <details class="qa"><summary>העובדים צריכים להתקין אפליקציה?</summary><p>לא. כל עובד מקבל קישור אישי, והוא נפתח בדפדפן של הטלפון. המסכים של העובד בעברית, באנגלית או בתאית.</p></details>
+      <details class="qa"><summary>איך העובדים מדווחים נוכחות?</summary><p>באפליקציה שתומכת באייפון ובאנדרואיד. אפשר גם בקישור אישי שנפתח בדפדפן של הטלפון, בלי התקנה. המסכים של העובד בעברית, באנגלית או בתאית.</p></details>
       <details class="qa"><summary>מאיפה מגיעות השעות?</summary><p>מהשעון של המערכת, מדוח שהלקוח שולח או מקובץ. המערכת ממירה אותן לשעות של דוח השכר.</p></details>
       <details class="qa"><summary>איפה הנתונים נשמרים?</summary><p>לכל לקוח סביבה נפרדת משלו. כל הנתונים והקבצים מגובים כל לילה מחוץ למערכת.</p></details>
     </div>
